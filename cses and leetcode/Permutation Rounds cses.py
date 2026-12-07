@@ -23,15 +23,33 @@ def inputmethod():
         return input()
 
 
-primes = [2]
-for new in range(3,int(10**(4.5))+3):
-    isPrime = True
-    for p in primes:
-        if new%p==0:
-            isPrime = False
-    if isPrime:
-        primes.append(new)
 
-t = int(input())
-for _ in range(t):
-    n,k = [*map(int,input().split())]
+n = int(inputmethod())
+arr = [*map(lambda x:x-1,map(int,inputmethod().split()))]
+
+cycles = []
+seen = [False]*n
+for i in range(n):
+    if seen[i]:
+        continue
+    temp = []
+    first = i
+    p = arr[i]
+    while(p!=first):
+        seen[p] = True
+        temp.append(p)
+        p = arr[p]
+    temp.append(p)
+    seen[p] = True
+
+    cycles.append(temp)
+
+import math
+import functools
+M = 10**9+7
+def lcm(a,b):
+    return (a*b//math.gcd(a,b))%M
+
+ans = math.lcm(*map(len,cycles))
+# ans = functools.reduce(lcm,map(len,cycles))
+print(ans%M)
